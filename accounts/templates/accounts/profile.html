@@ -1,0 +1,9 @@
+{% extends "accounts/base.html"%}
+
+{% block content %}
+<h1>Logged in as: {{ email }}</h1>
+<form method="POST" action="{% url 'logout'%}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "accounts/base.html" %}
+{% block title %}Signup{% endblock %}
+
+{% block content %}
+<h1>Signup</h1>
+<form method="POST">
+    {% csrf_token %}
+    <label>Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Password</label>
+    <input type="password" name="password1" required><br><br>
+
+    <label>Confirm Password</label>
+    <input type="password" name="password2" required><br><br>
+    
+    <button type="submit">Signup</button>
+</form>
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}
